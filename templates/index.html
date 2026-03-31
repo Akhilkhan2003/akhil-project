@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detector Pro | Final Year Project</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="light-mode">
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> DeepGuard Vision
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active">Analyzer</a>
+            <a href="/metrics">Model Metrics</a>
+            <button id="theme-toggle" class="btn-theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <div class="header-section text-center">
+            <h1>AI-Powered Deepfake Detection</h1>
+            <p>Upload an image containing a face to verify its authenticity using our Convolutional Neural Network detector.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Upload Section -->
+            <div class="card upload-card" id="drop-area">
+                <i class="fa-solid fa-cloud-arrow-up fa-3x upload-icon"></i>
+                <h3>Drag & Drop an Image</h3>
+                <p>or</p>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <input type="file" id="fileElem" name="file" accept="image/*" class="file-input">
+                    <button type="button" class="btn-primary" onclick="document.getElementById('fileElem').click()">Browse Files</button>
+                </form>
+                <p class="file-info" id="file-info"></p>
+                
+                <!-- Loading Animation -->
+                <div class="loader-container hidden" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyzing pixels and extracting features...</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card result-card hidden" id="result-container">
+                <h3>Analysis Results</h3>
+                
+                <div class="image-preview">
+                    <!-- Images will be injected here via JS -->
+                    <div class="img-box shrink-on-mobile">
+                        <span>Original</span>
+                        <img id="original-img" src="" alt="Original Upload">
+                    </div>
+                    <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="img-box shrink-on-mobile">
+                        <span>Face Extracted</span>
+                        <img id="processed-img" src="" alt="Detected Face">
+                    </div>
+                </div>
+
+                <div class="verdict-section">
+                    <h4>Prediction Verdict</h4>
+                    <div id="verdict-badge" class="badge">--</div>
+                    
+                    <div class="confidence-bar-container">
+                        <div class="confidence-header">
+                            <span>Confidence Score</span>
+                            <span id="confidence-text">--%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="confidence-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-secondary" id="reset-btn">Analyze New Image</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button class="chatbot-toggle" id="chat-toggle">
+            <i class="fa-solid fa-message"></i> Ask AI
+        </button>
+        <div class="chat-window hidden" id="chat-window">
+            <div class="chat-header">
+                <h5>Deepfake Assistant</h5>
+                <button class="close-chat" id="close-chat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="msg bot-msg">Hi! I can explain how this model works or what deepfakes are. What's your question?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a question...">
+                <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

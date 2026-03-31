@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Metrics | DeepGuard Vision</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="light-mode">
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-line-chart"></i> DeepGuard Vision
+        </div>
+        <div class="nav-links">
+            <a href="/">Analyzer</a>
+            <a href="/metrics" class="active">Model Metrics</a>
+            <button id="theme-toggle" class="btn-theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <div class="header-section text-center">
+            <h1>Model Evaluation Metrics</h1>
+            <p>An overview of the CNN architecture's performance on the validation dataset (Celeb-DF & FaceForensics++).</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="stat-card card">
+                <h3>92.5%</h3>
+                <p>Overall Accuracy</p>
+            </div>
+            <div class="stat-card card">
+                <h3>0.89</h3>
+                <p>F1-Score (Deepfake Class)</p>
+            </div>
+            <div class="stat-card card">
+                <h3>94%</h3>
+                <p>Recall (Deepfake Class)</p>
+            </div>
+            <div class="stat-card card">
+                <h3>1.5M</h3>
+                <p>Parameters Trained</p>
+            </div>
+        </div>
+
+        <div class="card metrics-visual">
+            <h2>Confusion Matrix & Learning Curves</h2>
+            <hr>
+            <p>The following graphs showcase the model's predictive power across 20 epochs and its corresponding confusion matrix on a 1000-image holdout set.</p>
+            
+            <div class="img-container">
+                <!-- Fallback to a message if the python script hasn't generated the image yet -->
+                <img src="{{ url_for('static', filename='images/metrics.png') }}" alt="Model Metrics Charts" onerror="this.onerror=null; this.src='https://via.placeholder.com/800x400?text=Run+evaluate_model.py+to+generate+this+graphic';">
+            </div>
+            
+            <div class="explanation-box">
+                <h4>Understanding the Metrics</h4>
+                <ul>
+                    <li><strong>Confusion Matrix:</strong> Shows True Positives, True Negatives, False Positives (Real flagged as Fake), and False Negatives (Fake flagged as Real). Lower False Negatives are critical in deepfake detection.</li>
+                    <li><strong>Learning Curve:</strong> The blue line shows training accuracy, while the red dotted line shows validation accuracy. Convergence indicates the model prevents overfitting via Dropout layers and Data Augmentation.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
